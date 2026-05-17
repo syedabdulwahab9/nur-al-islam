@@ -1,0 +1,128 @@
+// Version: 1.0.0
+type BookmarkedDua__988639782 =
+  {
+    category : Text;
+    duaId : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DateStr__328324513 = Text;
+type HaydCycle__295682864 =
+  {
+    cycleLength : Nat;
+    endDate : DateStr__328324513;
+    startDate : DateStr__328324513;
+    userId : UserId__158757552
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JournalEntry__83748609 =
+  {
+    date : DateStr__328324513;
+    entryText : Text;
+    mood : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PrayerLog__640054056 =
+  {
+    date : DateStr__328324513;
+    prayerName : Text;
+    status : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type SunnahCompletion__626516336 =
+  {
+    completed : Bool;
+    date : DateStr__328324513;
+    practiceId : Text;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type TasbihSession__486418980 =
+  {
+    count : Nat;
+    date : DateStr__328324513;
+    dhikrType : Text;
+    target : Nat;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Text;
+type UserPreferences__147883560 =
+  {
+    language : Text;
+    notifications : Bool;
+    prayerMethod : Text;
+    theme : Text;
+    userId : UserId__158757552
+  };
+type ZakatRecord__815322400 =
+  {
+    businessAssets : Float;
+    cash : Float;
+    date : DateStr__328324513;
+    goldGrams : Float;
+    silverGrams : Float;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552;
+    zakatAmount : Float
+  };
+actor {
+  stable duaBookmarks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BookmarkedDua__988639782]];
+      var elementIndex : Nat__490723111
+    };
+  stable haydCycles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HaydCycle__295682864]];
+      var elementIndex : Nat__490723111
+    };
+  stable journalEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?JournalEntry__83748609]];
+      var elementIndex : Nat__490723111
+    };
+  stable prayerLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PrayerLog__640054056]];
+      var elementIndex : Nat__490723111
+    };
+  stable prefsMap :
+    {
+      var root : Node__46230540<UserId__158757552, UserPreferences__147883560>;
+      var size : Nat__490723111
+    };
+  stable sunnahCompletions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SunnahCompletion__626516336]];
+      var elementIndex : Nat__490723111
+    };
+  stable tasbihSessions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TasbihSession__486418980]];
+      var elementIndex : Nat__490723111
+    };
+  stable zakatRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ZakatRecord__815322400]];
+      var elementIndex : Nat__490723111
+    }
+};

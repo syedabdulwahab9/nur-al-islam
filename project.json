@@ -1,0 +1,42 @@
+{
+  "overview": "A comprehensive, beautifully animated Islamic web application featuring prayer times with auto-timezone detection, 99 Names of Allah, Quran reader, Daily Duas, Tasbih counter, Prayer habit tracker, Zakat calculator, Qibla compass, Hijri calendar, Sunnah tracker, Women's Wellness, Marriage/Nikah guidance, Prophetic Beauty, Mental Health corner, Ramadan mode, and Jummah checklist — all presented in a stunning light-theme 3D animated design.",
+  "features": [
+    "Automated Prayer Times with countdown timers (auto-timezone, no location permission)",
+    "Digital Tasbih Counter with ripple effects and progress ring",
+    "99 Names of Allah with 3D flip cards",
+    "Quran Reader (Al-Fatiha + Al-Baqarah) with word-by-word meanings",
+    "Daily Dua Library (8 categories)",
+    "Hijri Calendar with holy day highlights",
+    "Prayer Habit Tracker with 30-day streak calendar",
+    "Zakat Calculator (gold, silver, cash, assets)",
+    "Qibla Compass with CSS animation",
+    "Hadith of the Day from Bukhari/Muslim",
+    "Mood-based Verse Selector",
+    "Sunnah Daily Tracker",
+    "Marriage & Nikah Section",
+    "Women's Wellness (Hayd tracker, Nifas, pregnancy companion)",
+    "Prophetic Beauty & Wellness Guide",
+    "Mental Health Corner with breathing exercises",
+    "Ramadan Mode with Suhoor/Iftar timers",
+    "Jummah Friday Checklist",
+    "Spiritual Analytics Dashboard",
+    "3D animated light theme with glassmorphism, Islamic geometric patterns, particle effects"
+  ],
+  "category": "lifestyle-religion",
+  "tags": [
+    "islamic",
+    "muslim",
+    "prayer",
+    "quran",
+    "halal",
+    "spiritual",
+    "animated",
+    "3d",
+    "wellness",
+    "nikah",
+    "ramadan",
+    "zakat",
+    "tasbih"
+  ],
+  "last_updated": "2026-05-17T19:56:26.444Z"
+}

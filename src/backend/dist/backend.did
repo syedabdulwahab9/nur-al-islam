@@ -1,0 +1,103 @@
+type ZakatRecord = 
+ record {
+   businessAssets: float64;
+   cash: float64;
+   date: DateStr;
+   goldGrams: float64;
+   silverGrams: float64;
+   timestamp: Timestamp;
+   userId: UserId;
+   zakatAmount: float64;
+ };
+type UserPreferences = 
+ record {
+   language: text;
+   notifications: bool;
+   prayerMethod: text;
+   theme: text;
+   userId: UserId;
+ };
+type UserId = text;
+type Timestamp = int;
+type TasbihSession = 
+ record {
+   count: nat;
+   date: DateStr;
+   dhikrType: text;
+   target: nat;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type SunnahCompletion = 
+ record {
+   completed: bool;
+   date: DateStr;
+   practiceId: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type PrayerLog = 
+ record {
+   date: DateStr;
+   prayerName: text;
+   status: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type JournalEntry = 
+ record {
+   date: DateStr;
+   entryText: text;
+   mood: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type HaydCycle = 
+ record {
+   cycleLength: nat;
+   endDate: DateStr;
+   startDate: DateStr;
+   userId: UserId;
+ };
+type DateStr = text;
+type BookmarkedDua = 
+ record {
+   category: text;
+   duaId: text;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type AnalyticsResult = 
+ record {
+   prayersLate: nat;
+   prayersMissed: nat;
+   prayersOnTime: nat;
+   totalBookmarkedDuas: nat;
+   totalDhikrCount: nat;
+   totalJournalEntries: nat;
+   totalPrayersLogged: nat;
+   totalSunnahCompletions: nat;
+   totalTasbihSessions: nat;
+   totalZakatRecords: nat;
+ };
+service : {
+  bookmarkDua: (duaId: text, category: text) -> (bool);
+  completeSunnah: (date: text, practiceId: text) -> (bool);
+  getAnalytics: () -> (AnalyticsResult);
+  getBookmarkedDuas: () -> (vec BookmarkedDua);
+  getHaydCycles: () -> (vec HaydCycle);
+  getJournalEntries: () -> (vec JournalEntry);
+  getPrayerLogs: (startDate: text, endDate: text) -> (vec PrayerLog);
+  getPreferences: () -> (opt UserPreferences);
+  getSunnahCompletions: (date: text) -> (vec SunnahCompletion);
+  getTasbihHistory: () -> (vec TasbihSession);
+  getZakatHistory: () -> (vec ZakatRecord);
+  logPrayer: (date: text, prayerName: text, status: text) -> (bool);
+  saveHaydCycle: (startDate: text, endDate: text) -> (bool);
+  saveJournalEntry: (entryText: text, mood: text) -> (bool);
+  savePreferences: (theme: text, language: text, prayerMethod: text,
+   notifications: bool) -> (bool);
+  saveTasbih: (dhikrType: text, count: nat, target: nat) -> (bool);
+  saveZakatRecord: (goldGrams: float64, silverGrams: float64, cash: float64,
+   businessAssets: float64, zakatAmount: float64) -> (bool);
+}
